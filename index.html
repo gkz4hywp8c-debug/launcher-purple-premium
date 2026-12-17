@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#050408">
+  <meta name="description" content="Launcher Purple Premium — ton lanceur d'applications personnel.">
+  <title>Launcher Purple Premium</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">✦</span><span>LAUNCHER <b>PURPLE</b></span></div>
+      <button class="settings-btn" id="settingsBtn" aria-label="Ouvrir les réglages" title="Réglages">⚙</button>
+    </header>
+
+    <section class="hero">
+      <p class="eyebrow">TON ESPACE PERSONNEL</p>
+      <h1>Tout au même<br><span>endroit.</span></h1>
+      <p class="subhead">Tes applications essentielles, dans un écrin violet.</p>
+    </section>
+
+    <section class="launcher-panel" aria-label="Mes applications">
+      <div class="panel-heading"><span>MES APPLICATIONS</span><span class="live-dot">● EN LIGNE</span></div>
+      <div class="app-grid" id="launcherGrid"></div>
+      <p class="panel-foot">Appuie sur une icône pour ouvrir l’application</p>
+    </section>
+
+    <footer class="footer"><span>LAUNCHER PURPLE PREMIUM</span><span class="footer-dot">◆</span><span>LOCAL · PRIVÉ</span></footer>
+  </main>
+
+  <div class="modal-backdrop" id="settingsModal" hidden>
+    <section class="settings-sheet" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="sheet-head">
+        <div><p class="eyebrow">PERSONNALISATION</p><h2 id="settingsTitle">Ton Launcher</h2></div>
+        <button class="close-btn" id="closeSettings" aria-label="Fermer">×</button>
+      </div>
+      <div class="preview-wrap">
+        <div class="preview-label">APERÇU EN DIRECT <span>● SÉLECTIONNÉ</span></div>
+        <div class="app-grid preview-grid" id="previewGrid"></div>
+      </div>
+      <div class="catalog-head">
+        <div><h3>Catalogue</h3><p>Choisis une application pour remplacer un emplacement.</p></div>
+        <span class="catalog-count" id="catalogCount">0 apps</span>
+      </div>
+      <label class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="Rechercher une application…" autocomplete="off"></label>
+      <nav class="category-tabs" id="categoryTabs" aria-label="Catégories"></nav>
+      <div class="catalog-list" id="catalogList"></div>
+      <p class="privacy-note">Tes choix sont enregistrés automatiquement sur cet appareil. Aucun compte, aucun serveur.</p>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
